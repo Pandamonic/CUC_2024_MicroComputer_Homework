@@ -1,0 +1,2510 @@
+\documentclass[UTF8,a4paper,12pt]{ctexart}
+
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{array,tabularx}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{lastpage}
+\usepackage{xurl}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\usepackage{needspace}
+\usepackage[colorlinks=true, linkcolor=black, urlcolor=black]{hyperref}
+
+\geometry{
+  left=2.2cm,
+  right=2.2cm,
+  top=1.8cm,
+  bottom=1.8cm
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\cfoot{\zihao{-5}第~\thepage~页~~共~\pageref{LastPage}~页}
+
+\newcommand{\blank}[1][3cm]{\underline{\hspace{#1}}}
+\newcommand{\fillblank}[2]{\underline{\makebox[#1][c]{#2}}}
+\newcommand{\qblank}[2][3cm]{\ensuremath{\overset{\text{\textcircled{\scriptsize #2}}}{\underline{\hspace{#1}}}}}
+\newcommand{\answerarea}[1][3]{\vspace{#1\baselineskip}}
+\newcommand{\codeblank}[2][5.5cm]{\qblank[#1]{#2}}
+
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  frame=single,
+  xleftmargin=1em,
+  xrightmargin=1em
+}
+
+\tcbset{
+  colback=gray!5,
+  colframe=gray!50,
+  boxrule=0.4pt,
+  arc=2pt,
+  left=6pt,
+  right=6pt,
+  top=6pt,
+  bottom=6pt
+}
+
+\begin{document}
+
+\thispagestyle{empty}
+
+\begin{center}
+    {\heiti\zihao{3} 说明}
+\end{center}
+
+\vspace{2em}
+
+本文档根据中国传媒大学《计算机原理与应用（微机原理）》2024级、2023级、2022级作业题整理而成。
+
+\vspace{1em}
+
+本文档以2024级作业题为主线，题目顺序、题号、题型均以2024级原始作业为准；2023级、2022级题目仅保留与2024级不重合的补充题，并标注年份和原题号，供期末复习参考。
+
+\vspace{1em}
+
+本文档主体部分由Claude Fable 5（整理题目时Claude Fable 5还没有被美国政府封禁）整理，限于时间和精力，笔者无力做校对和订正。\textbf{笔者不保证Fable 5整理的内容无任何问题}。
+
+
+\vspace{1em}
+
+编程题、写程序段题、初始化编程题在原题之后附有“考试化代码填空版”，均由Claude Fable 5生成，以模拟考试中常见的程序填空形式，仅供参考，不代表考试形式。
+
+\vspace{1em}
+
+本文档开源至 GitHub：\url{https://github.com/Pandamonic/CUC_2024_MicrocomputerInterfaceTechnology_Homework}，供同学们自由学习、复习和二次整理使用。如果发现有错误也欢迎大家在这里改正。
+
+\vspace{2em}
+
+\begin{center}
+
+{\heiti 祝大家复习顺利，考试取得好成绩!}
+
+{\textbf{Per Aspera Ad Astra!}}
+
+\vspace{1em}
+
+{\heiti btw重要的事情说三遍：}
+
+\vspace{1em}
+
+{\heiti 本资料是免费的，如果你是花钱买到的，说明你被坑了！！}
+
+{\heiti 本资料是免费的，如果你是花钱买到的，说明你被坑了！！}
+
+{\heiti 本资料是免费的，如果你是花钱买到的，说明你被坑了！！}
+
+\end{center}
+
+\vfill
+
+\begin{center}
+Fishplate\\
+\today
+\end{center}
+
+\newpage
+
+\begin{center}
+    {\heiti\zihao{3} 中国传媒大学}\\[0.5em]
+    {\heiti\zihao{3} 计算机原理与应用（微机原理）作业题目整理}\\[0.5em]
+    {\heiti\zihao{4} 包含2024级、2023级、2022级作业题}
+\end{center}
+
+\vspace{1em}
+
+%==================== 第1章 ====================
+\section*{第1章 微型计算机基础}
+\addcontentsline{toc}{section}{第1章 微型计算机基础}
+
+\subsection*{2024级基础题}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=1.4em]
+
+\item \textbf{2024级 第1章 题1（单选题）}
+
+计算机硬件能直接识别和执行的只有（~~）。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 高级语言 & B. 机器语言 & C. 汇编语言 & D. 符号语言
+\end{tabular}
+
+\item \textbf{2024级 第1章 题2（单选题）}
+
+数据总线的作用是（~~）。
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 传输计算机的电源信号
+\item 确定CPU要访问的内存单元（或I/O端口）的地址
+\item 控制计算机各部件的工作
+\item 在CPU与内存储器（或I/O设备）之间交换信息
+\end{enumerate}
+
+\item \textbf{2024级 第1章 题3（单选题）}
+
+下列数中最小的数为（~~）。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. $(52)_8$ & B. $(50)_{10}$ & C. $(\mathrm{2B})_{16}$ & D. $(111001)_2$
+\end{tabular}
+
+\item \textbf{2024级 第1章 题4（单选题）}
+
+下列字符中，ASCII 码值最大的是（~~）。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. y & B. D & C. 9 & D. a
+\end{tabular}
+
+\item \textbf{2024级 第1章 题5（单选题）}
+
+通常所说的“裸机”指的是（~~）。
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 只装备有操作系统的计算机
+\item 计算机主机暴露在外
+\item 未装备任何软件的计算机
+\item 不带输入输出设备的计算机
+\end{enumerate}
+
+\item \textbf{2024级 第1章 题6（单选题）}
+
+计算机运算速度的单位是 MIPS，其含义是（~~）。
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 每秒钟处理百万个字符
+\item 每秒钟执行百万条指令
+\item 每分钟执行百万条指令
+\item 每分钟处理百万个字符
+\end{enumerate}
+
+\item \textbf{2024级 第1章 题7（单选题）}
+
+计算机中的 CPU 指的是（~~）。
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 运算器
+\item 控制器
+\item 运算器和控制器
+\item 运算器、控制器和主存
+\end{enumerate}
+
+\item \textbf{2024级 第1章 题8（单选题）}
+
+计算机内进行加、减法运算时常采用什么（~~）。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 原码 & B. 补码 & C. ASCII 码 & D. 反码
+\end{tabular}
+
+\item \textbf{2024级 第1章 题9（单选题）}
+
+下列无符号数中，其值最大的数是（~~）。
+
+\begin{tabular}{@{}p{0.20\textwidth}p{0.20\textwidth}p{0.28\textwidth}p{0.20\textwidth}@{}}
+A. $(96)_{16}$ & B. $(227)_8$ & C. $(10010101)_2$ & D. $(152)_{10}$
+\end{tabular}
+
+\item \textbf{2024级 第1章 题10（单选题）}
+
+计算机硬件系统应包括（~~）。
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 配套的硬件设备和软件系统
+\item 运算器、存储器、控制器
+\item 主机与外围设备
+\item 主机和实用程序
+\end{enumerate}
+
+\item \textbf{2024级 第1章 题11（单选题）}
+
+已知[X]补=00110011B，[Y]补=11000100B，求[X $-$ Y]补的值是（~~）。
+
+\begin{tabular}{@{}p{0.24\textwidth}p{0.24\textwidth}p{0.24\textwidth}p{0.24\textwidth}@{}}
+A. 01101111B & B. 00110011B & C. 01111111B & D. 10000000B
+\end{tabular}
+
+\item \textbf{2024级 第1章 题12（单选题）}
+
+计算机系统总线中，可用于传送读、写信号的是（~~）。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 地址总线 & B. 数据总线 & C. 控制总线 & D. 以上都不对
+\end{tabular}
+
+\item \textbf{2024级 第1章 题13（单选题）}
+
+目前制造计算机所采用的电子器件是（~~）。
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 超大规模集成电路
+\item 超导材料
+\item 晶体管
+\item 中规模集成电路
+\end{enumerate}
+
+\item \textbf{2024级 第1章 题14（单选题）}
+
+设寄存器的内容为10000000，若它等于$-128$，则为（~~）。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 原码 & B. 补码 & C. 反码 & D. ASCII码
+\end{tabular}
+
+\item \textbf{2024级 第1章 题15（单选题）}
+
+连接计算机各部件的一组公共通信线称为总线，它由（~~）组成。
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 数据总线和控制总线
+\item 地址总线和控制总线
+\item 地址总线、数据总线和控制总线
+\item 地址总线和数据总线
+\end{enumerate}
+
+\item \textbf{2024级 第1章 题16（单选题）}
+
+完整的计算机系统是由（~~）组成的。
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 硬件系统与软件系统
+\item ALU与控制器
+\item 主机与外设
+\item CPU与存储器
+\end{enumerate}
+
+\item \textbf{2024级 第1章 题17（单选题）}
+
+地址总线由（~~）发出，用来确定CPU要访问的内存单元（或I/O端口）的地址。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 内存储器 & B. CPU & C. I/O 设备 & D. 硬盘
+\end{tabular}
+
+\item \textbf{2024级 第1章 题18（单选题）}
+
+已知[X]补=10111000，其真值为（~~）。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. $-71$ & B. $-72$ & C. $-73$ & D. $-75$
+\end{tabular}
+
+\item \textbf{2024级 第1章 题19（单选题）}
+
+下列字符中，ASCII 码值最小的是（~~）。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. x & B. Y & C. a & D. A
+\end{tabular}
+
+\item \textbf{2024级 第1章 题20（单选题）}
+
+在微机的三组总线中，（~~）是双向的。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 地址总线 & B. 以上都不是 & C. 控制总线 & D. 数据总线
+\end{tabular}
+
+\end{enumerate}
+
+\subsection*{2023级新增题（与2024级本章题目不重合）}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=1.4em]
+
+\item \textbf{2023级 第1章 题6（单选题）}
+
+计算机的字长是指（~~）。
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 32位长的数据
+\item CPU数据总线的宽度
+\item CPU地址总线的宽度
+\item 计算机内部一次并行处理的二进制数码的位数
+\end{enumerate}
+
+\item \textbf{2023级 第1章 题7（单选题）}
+
+计算机硬件系统不包括（~~）。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 实用程序 & B. 运算器 & C. 存储器 & D. 控制器
+\end{tabular}
+
+
+\item \textbf{2023级 第1章 题10（单选题）}
+
+以微处理器为基础，配上（~~）和输入输出接口等，就成了微型计算机。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 内存 & B. 硬盘 & C. 软件 & D. 键盘
+\end{tabular}
+
+\item \textbf{2023级 第1章 题13（填空题）}
+
+计算机中的软件分为两大类，即 \qblank[2.2cm]{1} 软件和 \qblank[2.2cm]{2} 软件。
+
+\item \textbf{2023级 第1章 题14（填空题）}
+
+衡量微机系统的主要性能指标有 \qblank[2.4cm]{1}、\qblank[2.4cm]{2}、\qblank[2.4cm]{3}、\qblank[2.4cm]{4}。
+
+\end{enumerate}
+
+
+%==================== 第2章 ====================
+\section*{第2章 16位和32位微处理器}
+\addcontentsline{toc}{section}{第2章 16位和32位微处理器}
+
+\subsection*{2024级基础题}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=1.4em]
+
+\item \textbf{2024级 第2章 题1（单选题）}
+
+8086系统复位后，下列叙述中正确的是（~~）。
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 系统此时不能响应NMI引入的中断
+\item 系统从FFFF0H处开始执行程序
+\item DS中的值为FFFFH
+\item 系统此时能响应INTR引入的中断
+\end{enumerate}
+
+\item \textbf{2024级 第2章 题2（单选题）}
+
+8086CPU的指令队列缓冲器由（~~）组成。
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 8字节移位寄存器
+\item 6字节移位寄存器
+\item 4字节移位寄存器
+\item 1字节移位寄存器
+\end{enumerate}
+
+\item \textbf{2024级 第2章 题3（单选题）}
+
+若在一个总线周期中，CPU对READY信号进行了3次采样，那么该总线周期包含时钟周期的数目为（~~）。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 7 & B. 8 & C. 5 & D. 6
+\end{tabular}
+
+\item \textbf{2024级 第2章 题4（单选题）}
+
+下列说法中属于8086最大工作模式特点的是（~~）
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 需要总线控制器8288
+\item CPU提供全部的控制信号
+\item 由编程进行模式设定
+\item 不需要8286收发器
+\end{enumerate}
+
+\item \textbf{2024级 第2章 题5（单选题）}
+
+在8086的存储器写总线周期中，微处理器给出的控制信号（最小模式下）$M/\overline{IO}$ 、 $\overline{RD}$ 、 $\overline{WR}$分别是（~~）。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 0,1,0 & B. 1,1,0 & C. 1,0,1 & D. 0,0,1
+\end{tabular}
+
+\item \textbf{2024级 第2章 题6（单选题）}
+
+CPU访问内存时，$\overline{WR}$开始有效对应的状态是（~~）。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. $T_3$ & B. $T_1$ & C. $T_2$ & D. $T_4$
+\end{tabular}
+
+\item \textbf{2024级 第2章 题7（单选题）}
+
+8086 CPU（最小模式下）在进行存储器读操作时，$M/\overline{IO}$ 、 $\overline{RD}$ 、 $DT/\overline{R}$必须是（~~）。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 0, 1, 0 & B. 0, 0, 1 & C. 1, 0, 0 & D. 1, 1, 0
+\end{tabular}
+
+\item \textbf{2024级 第2章 题8（单选题）}
+
+8086CPU中，不属于BIU部分的寄存器是（~~）。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. DS & B. CS & C. IP & D. BP
+\end{tabular}
+
+\item \textbf{2024级 第2章 题9（单选题）}
+
+在 8086CPU中，不属于总线接口部件的是（~~）。
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 20位的地址加法器
+\item 指令队列
+\item 段地址寄存器
+\item 标志寄存器
+\end{enumerate}
+
+\item \textbf{2024级 第2章 题10（单选题）}
+
+在8086的存储器读总线周期中，微处理器给出的控制信号（最小模式下）$\overline{WR}$ 、 $M/\overline{IO}$ 、 $\overline{RD}$分别是（~~）。
+
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 1, 1, 0 & B. 0, 1, 0 & C. 1, 0, 1 & D. 0, 0, 1
+\end{tabular}
+
+\item \textbf{2024级 第2章 题11（填空题）}
+
+8086CPU工作在最大方式和最小方式是由引脚 \qblank[2.5cm]{1} 信号的状态决定。
+
+\item \textbf{2024级 第2章 题12（填空题）}
+
+在8086/8088CPU中，与DMA操作有关的控制线是 \qblank[2.5cm]{1} 和 \qblank[2.5cm]{2}。
+
+\item \textbf{2024级 第2章 题13（填空题）}
+
+8086/8088CPU中与单步操作有关的控制标志位是 \qblank[2cm]{1}，与中断操作有关的控制标志位是 \qblank[2cm]{2}，与串操作有关的控制标志位是 \qblank[2cm]{3}。
+
+\item \textbf{2024级 第2章 题14（填空题）}
+
+CPU内部的中断允许标志位IF的作用是禁止CPU响应 \qblank[3cm]{1}。
+
+\item \textbf{2024级 第2章 题15（填空题）}
+
+在 8086/8088 的总线周期中，ALE信号在 \qblank[2cm]{1} 期间有效。它是一个 \qblank[2cm]{2} 脉冲，用于锁存 \qblank[2.5cm]{3}。
+
+\item \textbf{2024级 第2章 题16（填空题）}
+
+8086的复位信号引脚是 \qblank[2.2cm]{1}，有效电平是 \qblank[2.2cm]{2}。
+
+\item \textbf{2024级 第2章 题17（填空题）}
+
+8086/8088微处理器被设计为两个独立的功能部件： \qblank[2.2cm]{1} 和 \qblank[2.2cm]{2}。
+
+\item \textbf{2024级 第2章 题18（简答题）}
+
+设8086的时钟频率为5MHz，总线周期中包含6个TW等待周期。问：
+
+（1）该总线周期是多少？
+
+（2）该总线周期内对READY信号检测了多少次？
+
+\answerarea[8]
+
+\item \textbf{2024级 第2章 题19（简答题）}
+
+若某存储器容量为4KB，在计算机存储系统中，其起始地址为101AH:3000H，请计算出该存储器物理地址的范围。
+
+\answerarea[7]
+
+\item \textbf{2024级 第2章 题20（简答题）}
+
+写出下列存储器地址的段地址、偏移地址和物理地址。
+
+（1）2302H:013AH \hspace{2em}（2）2FE0H:001BH
+
+\answerarea[8]
+
+\item \textbf{2024级 第2章 题21（简答题）}
+
+若某存储器容量为1KB，在计算机存储系统中，其起始地址为100AH:2000H，请计算出该存储器物理地址的范围。
+
+\answerarea[7]
+
+\end{enumerate}
+
+%==================== 第3章 ====================
+\section*{第3章 指令系统}
+\addcontentsline{toc}{section}{第3章 指令系统}
+
+\subsection*{2024级基础题}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=1.4em]
+
+\item \textbf{2024级 第3章 题1（单选题）}
+
+设(AX)=0B53FH，在执行指令ADD AH,AL后，相应的状态为（~~）。
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item CF=1、OF=1、ZF=1
+\item CF=1、OF=0、ZF=0
+\item CF=0、OF=0、ZF=0
+\item CF=0、OF=1、ZF=1
+\end{enumerate}
+
+\item \textbf{2024级 第3章 题2（单选题）}
+
+能够将CF置1的指令是（~~）。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. STC & B. CLC & C. CMC & D. STD
+\end{tabular}
+
+\item \textbf{2024级 第3章 题3（单选题）}
+
+已知(SS)=2000H，(SP)=2000H，(BX)=283FH，指令CALL WORD PTR[BX]的机器代码是1234H，该指令的起始地址为1000H，试问执行该指令后，内存单元21FFFH中的内容是（~~）。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 02H & B. 10H & C. 3FH & D. 28H
+\end{tabular}
+
+\item \textbf{2024级 第3章 题4（单选题）}
+
+已知程序为：
+
+\begin{lstlisting}
+ADD AL, BL
+JNO L1
+JNC L2
+\end{lstlisting}
+
+若AL和BL的内容有以下4组给定值，使程序转向L2执行的是（~~）
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item (AL)=81H, (BL)=0A5H
+\item (AL)=67H, (BL)=78H
+\item (AL)=18H, (BL)=0F9H
+\item (AL)=0B6H, (BL)=87H
+\end{enumerate}
+
+\item \textbf{2024级 第3章 题5（单选题）}
+
+INC指令不影响（~~）标志
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. ZF & B. CF & C. OF & D. SF
+\end{tabular}
+
+\item \textbf{2024级 第3章 题6（单选题）}
+
+假定(SP)=0100H，(AX)=2107H，执行指令PUSH AX后，存放数据 21H的偏移地址是（~~）。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 0110H & B. 00FFH & C. 0101H & D. 00FEH
+\end{tabular}
+
+\item \textbf{2024级 第3章 题7（单选题）}
+
+若(AX)=$-$15H，要得到(AX)=15H应执行的指令是（~~）
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. DEC AX & B. NOT AX & C. NEG AX & D. INC AX
+\end{tabular}
+
+\item \textbf{2024级 第3章 题8（单选题）}
+
+设(SS)=238BH, (SP)=0100H，执行PUSH BX和PUSHF两条指令后，堆栈顶部的物理地址是（~~）。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 239B4H & B. 239B2H & C. 239AEH & D. 239ACH
+\end{tabular}
+
+\item \textbf{2024级 第3章 题9（单选题）}
+
+设AL中的值为82H，CF=1，执行RCR AL,1指令后，AL中的值和CF分别为（~~）。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 0C1H, 0 & B. 41H, 0 & C. 41H, 1 & D. 0C2H, 0
+\end{tabular}
+
+\item \textbf{2024级 第3章 题10（单选题）}
+
+将累加器AX中的内容清零的错误指令是（~~）
+
+\begin{tabular}{@{}p{0.24\textwidth}p{0.24\textwidth}p{0.24\textwidth}p{0.24\textwidth}@{}}
+A. XOR AX,AX & B. AND AX,0 & C. CMP AX,AX & D. SUB AX,AX
+\end{tabular}
+
+\item \textbf{2024级 第3章 题11（单选题）}
+
+假定(SP)=0200H，(AX)=2A57H，执行指令PUSH AX后，存放数据2AH和57H的偏移地址是（~~）。
+
+\begin{tabular}{@{}p{0.24\textwidth}p{0.24\textwidth}p{0.24\textwidth}p{0.24\textwidth}@{}}
+A. 01FCH，01FEH & B. 01FEH，01FFH & C. 01FFH，01FEH & D. 01FEH，01FCH
+\end{tabular}
+
+\item \textbf{2024级 第3章 题12（单选题）}
+
+已知某操作数的物理地址是4117AH，则它的段地址和偏移地址可能是（~~）。
+
+\begin{tabular}{@{}p{0.24\textwidth}p{0.24\textwidth}p{0.24\textwidth}p{0.24\textwidth}@{}}
+A. 4108H；002AH & B. 3E00H；317AH & C. 4000H；007AH & D. 4025H；0F0AH
+\end{tabular}
+
+\item \textbf{2024级 第3章 题13（单选题）}
+
+若(BX)=1224H，(IP)=3478H，执行JMP BX指令后，寄存器变化正确的是（~~）。
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item (BX)=1224H、(IP)=1224H
+\item (BX)=3478H、(IP)=3478H
+\item (BX)=3478H、(IP)=1224H
+\item (BX)=1224H、(IP)=3478H
+\end{enumerate}
+
+\item \textbf{2024级 第3章 题14（单选题）}
+
+执行下列指令后，
+
+\begin{lstlisting}
+MOV AL,BL;
+NOT AL;
+XOR AL, BL;
+OR BL, AL;
+\end{lstlisting}
+
+寄存器(AL)=（~~），(BL)=（~~）。
+
+\begin{tabular}{@{}p{0.24\textwidth}p{0.24\textwidth}p{0.24\textwidth}p{0.24\textwidth}@{}}
+A. 0FFH,11H & B. 11H,0FFH & C. 0FFH,0FFH & D. 00H,00H
+\end{tabular}
+
+\item \textbf{2024级 第3章 题15（单选题）}
+
+下列指令执行后，能影响标志位的指令是（~~）。
+
+\begin{tabular}{@{}p{0.24\textwidth}p{0.26\textwidth}p{0.26\textwidth}p{0.20\textwidth}@{}}
+A. ADD AL，AH & B. LOOPNZ NEXT & C. MOV AX,2400H & D. JNZ NEXT
+\end{tabular}
+
+\item \textbf{2024级 第3章 题16（单选题）}
+
+将变量BUF的偏移地址送入DI的正确指令是（~~）。
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item MOV [DI],BUF
+\item MOV OFFSET BUF,DI
+\item LEA DI,BUF
+\item MOV DI,BUF
+\end{enumerate}
+
+\item \textbf{2024级 第3章 题17（填空题）}
+
+分析下面的程序段，程序运行后AL、BL中的内容分别是 \qblank[2cm]{1}，\qblank[2cm]{2}。CF的值是 \qblank[1.5cm]{3}。
+
+\begin{lstlisting}
+MOV AL,200
+SHR AL, 1
+MOV BL, AL
+MOV CL, 2
+SHR AL,CL
+ADD AL,BL
+\end{lstlisting}
+
+\item \textbf{2024级 第3章 题18（填空题）}
+
+已知8086寄存器的值如下：
+
+(DS)=2000H, (SS)=1500H, (ES)=3000H, (SI)=00F0H, (BX)=1000H, (BP)=0020H。
+
+回答以下问题：
+
+1）\texttt{MOV AX, [BP+20H]}；该指令的源操作数的寻址方式是 \qblank[3.2cm]{1}，源操作数的物理地址是 \qblank[2.6cm]{2}。
+
+2）\texttt{MOV AX, [SI+50H]}；该指令的源操作数的寻址方式是 \qblank[3.2cm]{3}，源操作数的物理地址是 \qblank[2.6cm]{4}。
+
+3）\texttt{MOV AX, 8[BX][SI]}；该指令的源操作数的寻址方式是 \qblank[3.2cm]{5}，源操作数的物理地址是 \qblank[2.6cm]{6}。
+
+\item \textbf{2024级 第3章 题19（填空题）}
+
+已知8086寄存器的值如下：
+
+(DS)=2000H, (SS)=1500H, (ES)=3000H, (SI)=00F0H, (BX)=1000H, (BP)=0020H。
+
+回答以下问题：
+
+1）\texttt{MOV AX, DS:[0100H]}；该指令的源操作数的寻址方式是 \qblank[3.2cm]{1}，源操作数的物理地址是 \qblank[2.6cm]{2}。
+
+2）\texttt{MOV AX, ES:[SI]}；该指令的源操作数的寻址方式是 \qblank[3.2cm]{3}，源操作数的物理地址是 \qblank[2.6cm]{4}。
+
+3）\texttt{MOV AX, [BP][SI]}；该指令的源操作数的寻址方式是 \qblank[3.2cm]{5}，源操作数的物理地址是 \qblank[2.6cm]{6}。
+
+\item \textbf{2024级 第3章 题20（填空题）}
+
+分析执行下列程序段后的结果；
+
+\begin{lstlisting}
+MOV SP, 5000H
+PUSHF
+POP AX
+OR AL, 01H
+PUSH AX
+POPF
+\end{lstlisting}
+
+寄存器：(SP)= \qblank[2.5cm]{1}；标志位：CF= \qblank[1.5cm]{2}。
+
+\item \textbf{2024级 第3章 题21（填空题）}
+
+执行下列程序段后，寄存器AH的值是 \qblank[2cm]{1}，寄存器AL的值是 \qblank[2cm]{2}，寄存器DX的值是 \qblank[2cm]{3}，CF的值是 \qblank[1.5cm]{4}。
+
+\begin{lstlisting}
+MOV AX,2255H
+MOV CL,2
+ROL AX,CL
+DEC AX
+MOV CX,16
+MUL CX
+HLT
+\end{lstlisting}
+
+\item \textbf{2024级 第3章 题22（填空题）}
+
+设(AX)=0219H，试分析，执行下列程序段后，AX、CF和AF的内容分别是 \qblank[2.2cm]{1}，\qblank[1.5cm]{2}，\qblank[1.5cm]{3}。
+
+\begin{lstlisting}
+MOV CH,AH
+ADD AL,AH
+DAA
+XCHG AL,AH
+ADC AL,25H
+DAA
+XCHG AH,AL
+HLT
+\end{lstlisting}
+
+\item \textbf{2024级 第3章 题23（简答题）}
+
+指出下列指令中源操作数的寻址方式。
+
+（1）\texttt{MOV AL，BL}
+
+（2）\texttt{MOV AX，BUFA}
+
+（3）\texttt{MOV AL, 22H}
+
+（4）\texttt{MOV AX，ES:[SI]}
+
+（5）\texttt{MOV BX, [BX+SI+6]}
+
+\answerarea[6]
+
+\end{enumerate}
+
+\subsection*{2023级新增题（与2024级本章题目不重合）}
+
+\begin{tcolorbox}[colback=gray!8,colframe=gray!35]
+{\small\color{gray!70}
+\textbf{提示：} 2023级第3章原文件为图片，以下依据补充的“第三章txt版本提取.txt”录入，题号采用《微机原理学习与实践指导（第二版）》1.3.2习题的编号。
+}
+\end{tcolorbox}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=1.4em]
+
+\item \textbf{2022/2023级 第3章 2022题3 / 2023题集题2（单选题）}
+
+在8086的基址变址寻址方式中，基址寄存器和变址寄存器分别是（~~）
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item AX或CX，BX或CX
+\item BX或CX，BX或SI
+\item BX或BP，SI或DI
+\item AX或CX，SI或DI
+\end{enumerate}
+
+\item \textbf{2023级 第3章 习题2(3)（填空题）}
+
+使AL中的操作数0、1位变反，其他位不变的指令是 \qblank[5cm]{1}。
+
+\item \textbf{2023级 第3章 习题2(6)（填空题）}
+
+若物理地址为2D8C0H，偏移量为B6A0H，则段地址为 \qblank[3cm]{1}。
+
+
+\item \textbf{2023级 第3章 习题4（简答题）}
+
+段地址和偏移地址为3017:000A的存储单元的物理地址是什么？如果该存储单元位于当前数据段，写出将该单元内容放入AL中的指令。
+
+\answerarea[5]
+
+
+\item \textbf{2023级 第3章 习题20（程序填空题）}
+
+填入适当指令，使程序段能实现将AL中低位十六进制数转换为ASCII码。
+
+\begin{lstlisting}
+    AND AL, 0FH
+    ADD AL, 30H
+    CMP AL, 3AH
+    JL  LP2
+    ___________
+LP2: ...
+\end{lstlisting}
+\end{enumerate}
+
+\subsection*{2022级新增题（与2024级本章题目不重合）}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=1.4em]
+
+\item \textbf{2022级 第3章 题1（单选题）}
+
+标志寄存器FR中属于控制标志位的是（~~）
+
+\begin{tabular}{@{}p{0.24\textwidth}p{0.24\textwidth}p{0.24\textwidth}p{0.24\textwidth}@{}}
+A. DF,OF,SF & B. DF,IF,TF & C. OF,CF,PF & D. AF,OF,SF
+\end{tabular}
+
+\item \textbf{2022级 第3章 题7（单选题）}
+
+以下三条指令执行后，
+
+\begin{lstlisting}
+MOV DX,0
+MOV AX,0E8FAH
+CWD
+\end{lstlisting}
+
+寄存器 (DX)=（~~）。
+
+\begin{tabular}{@{}p{0.24\textwidth}p{0.24\textwidth}p{0.24\textwidth}p{0.24\textwidth}@{}}
+A. 0E8FAH & B. 0 & C. 0FFFFH & D. 无法确定
+\end{tabular}
+
+\item \textbf{2022级 第3章 题10（单选题）}
+
+设AL中已有压缩型BCD码，为实现对AL的减1操作，可选的指令序列是（~~）
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item DEC AL；AAS；
+\item SBB AL, 0；DAS；
+\item SUB AL, 1；AAS；
+\item SUB AL, 1；DAS；
+\end{enumerate}
+
+\item \textbf{2022级 第3章 题11（单选题）}
+
+条件转移指令JA产生转移的条件是（~~）
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item CF=0 AND ZF=0
+\item CF=0 AND ZF=1
+\item CF=1 AND ZF=0
+\item CF=1 AND ZF=1
+\end{enumerate}
+
+\item \textbf{2022级 第3章 题13（单选题）}
+
+下列指令执行后可能影响CS值的指令数目是（~~）
+
+JMP, MOV, RET, ADD, INT, JC, LDS, CALL, MUL, POP
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 3 & B. 4 & C. 5 & D. 6
+\end{tabular}
+
+\item \textbf{2022级 第3章 题19（填空题）}
+
+执行下列指令后，
+
+\begin{lstlisting}
+MOV DX, 8F70H
+MOV AX, 54EAH
+OR  AX, DX
+AND AX, DX
+NOT AX
+XOR AX, DX
+TEST AX, DX
+\end{lstlisting}
+
+寄存器：(AX)= \qblank[2.2cm]{1}，(DX)= \qblank[2.2cm]{2}；
+
+标志位：SF= \qblank[1.2cm]{3}，OF= \qblank[1.2cm]{4}，CF= \qblank[1.2cm]{5}，PF= \qblank[1.2cm]{6}，ZF= \qblank[1.2cm]{7}。
+
+\end{enumerate}
+
+%==================== 第4章 ====================
+\section*{第4章 汇编程序设计}
+\addcontentsline{toc}{section}{第4章 汇编程序设计}
+
+\subsection*{2024级基础题}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=1.4em]
+
+\item \textbf{2024级 第4章 题1（单选题）}
+
+执行下面程序段后，
+
+\begin{lstlisting}
+NUM=60
+MOV BX, NUM LE 50
+\end{lstlisting}
+
+BX的内容是（~~）
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 1 & B. 0 & C. 0FFFFH & D. 50
+\end{tabular}
+
+\item \textbf{2024级 第4章 题2（单选题）}
+
+计算机内部，计算机能够直接执行的程序语言是（~~）
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 汇编语言 & B. C语言 & C. 机器语言 & D. 高级语言
+\end{tabular}
+
+\item \textbf{2024级 第4章 题3（单选题）}
+
+数据定义 \texttt{BUF DW 5, 2,3}，执行指令\texttt{MOV CL, SIZE BUF}后，CL的内容是（~~）
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 4 & B. 3 & C. 2 & D. 6
+\end{tabular}
+
+\item \textbf{2024级 第4章 题4（单选题）}
+
+使用8086汇编语言的伪指令定义：
+
+\begin{lstlisting}
+VAR DB 2 DUP (1,2,3 DUP (3),2 DUP (1,0))
+\end{lstlisting}
+
+则在VAR存储区的前11个字节单元的内容是（~~）
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 1,2,3,3,3,1,0,1,0,1,2
+\item 2,1,2,3,3,2,1,0,2,1,0
+\item 1,2,3,3,2,1,0,1,2,3,1
+\item 1,2,3,3,3,3,2,1,0,1,2
+\end{enumerate}
+
+\item \textbf{2024级 第4章 题5（单选题）}
+
+数据定义 \texttt{BUF DB 'AB3C5'}，执行指令\texttt{MOV CL, LENGTH BUF}后，CL的内容是（~~）
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 3 & B. 2 & C. 1 & D. 5
+\end{tabular}
+
+\item \textbf{2024级 第4章 题6（单选题）}
+
+已知伪指令：
+
+\begin{lstlisting}
+VAR DW 8, 156, $+2, 9, 7
+\end{lstlisting}
+
+若汇编VAR分配的偏移地址是0011H，汇编0015H单元的内容是（~~）
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 07H & B. 17H & C. 09H & D. 15H
+\end{tabular}
+
+\item \textbf{2024级 第4章 题7（填空题）}
+
+对于下面的数据定义，各条MOV 指令执行后，请填写相关寄存器的内容。
+
+\begin{lstlisting}
+.......
+TABLE1 DD 02H, 04H, 06H
+TABLE2 DW 12 DUP(0)
+TABLE3 DB 'CLASS'
+......
+MOV AX, TYPE TABLE1
+MOV BX, LENGTH TABLE1
+MOV CX, LENGTH TABLE2
+MOV DX, SIZE TABLE2
+MOV SI, LENGTH TABLE3
+\end{lstlisting}
+
+(AX)= \qblank[2cm]{1}，(BX)= \qblank[2cm]{2}，(CX)= \qblank[2cm]{3}，(DX)= \qblank[2cm]{4}，(SI)= \qblank[2cm]{5}。
+
+\item \textbf{2024级 第4章 题8（填空题）}
+
+若定义 \texttt{DATA DW 200BH}，执行\texttt{MOV BL,BYTE PTR DATA}指令后，BL的内容是 \qblank[2cm]{1}。
+
+\item \textbf{2024级 第4章 题9（填空题）}
+
+执行下列指令段后，3004H单元的内容是 \qblank[2cm]{1}，BX的内容是 \qblank[2cm]{2}，CF= \qblank[1.5cm]{3}。
+
+\begin{lstlisting}
+.......
+ORG 3000H
+DB 11H,12H,13H,15H,17H
+......
+MOV BX,3000H
+STC
+ADC BX,1
+SAL BL,1
+INC BYTE PTR [BX]
+\end{lstlisting}
+
+\item \textbf{2024级 第4章 题10（填空题）}
+
+执行下列指令段后，
+
+\begin{lstlisting}
+......
+VR1 DB 86H
+VR2 DW 2005H,0021H,849EH
+......
+MOV AL,VR1
+CBW
+LEA BX,VR2
+MOV DX,4[BX]
+SUB AX,DX
+\end{lstlisting}
+
+AX的内容是 \qblank[2.2cm]{1}，DX的内容是 \qblank[2.2cm]{2}。
+
+\item \textbf{2024级 第4章 题11（填空题）}
+
+执行下列程序后，分析有关寄存器的内容：
+
+\begin{lstlisting}
+CSEG SEGMENT
+ASSUME CS:CSEG,DS:CSEG,SS:CSEG
+ORG 100H
+BEGIN: MOV AX, 02H
+       MOV BX, 03H
+       MOV DX, 05H
+       MOV CX, 06H
+       CLC
+L20:   INC AX
+       ADC BX, AX
+       SHR DX, 1
+       LOOPNE L20
+CSEG ENDS
+       END BEGIN
+\end{lstlisting}
+
+(AX)= \qblank[2cm]{1}，(BX)= \qblank[2cm]{2}，(CX)= \qblank[2cm]{3}，(DX)= \qblank[2cm]{4}，(CY)= \qblank[2cm]{5}。
+
+\item \textbf{2024级 第4章 题12（填空题）}
+
+设数据段定义如下：
+
+\begin{lstlisting}
+DSEG SEMGMENT
+ORG 0100H
+X1 DB 25,'35'
+X2 DW ?
+Y1 EQU X1
+Y2 EQU $-Y1
+DSEG ENDS
+\end{lstlisting}
+
+1. 执行\texttt{MOV BX OFFSET X1}后，BX的内容是 \qblank[2.2cm]{1}。
+
+2. 汇编后Y2的值是 \qblank[2.2cm]{2}。
+
+3. 执行\texttt{MOV AL Y1+1}后，AL的内容是 \qblank[2.2cm]{3}。
+
+\item \textbf{2024级 第4章 题13（填空题）}
+
+已知(DS)=(ES)，执行下列指令段后，
+
+\begin{lstlisting}
+BUF DB 1,3,4,5,6,7,9,8,9,10,11
+MOV CX,10
+MOV SI,OFFSET BUF+9
+LEA DI,BUF+10
+STD
+REP MOVSB
+MOV BX,OFFSET BUF
+MOV AX,[BX]
+\end{lstlisting}
+
+AX的内容是 \qblank[2.2cm]{1}，CX的内容是 \qblank[2.2cm]{2}。
+
+\item \textbf{2024级 第4章 题14（编程题）}
+
+设内存中有3个互不相等的无符号字数据，分别存放在DATA开始的字单元中，编程将其中的最大值存放在MAX单元中。
+
+\answerarea[6]
+
+\textbf{考试化代码填空版：}
+
+请在下列程序空缺处填入合适的指令、寄存器、立即数、标号或一至两行代码。
+
+\begin{tcolorbox}
+{\ttfamily
+DSEG SEGMENT\\
+DATA DW 1234H, 5678H, 2345H\\
+MAX~~DW ?\\
+DSEG ENDS\\[0.3em]
+CODE SEGMENT\\
+ASSUME CS:CODE, DS:DSEG\\
+START: MOV AX, \qblank[3cm]{1}\\
+\hspace*{2em}MOV DS, AX\\
+\hspace*{2em}LEA SI, DATA\\
+\hspace*{2em}MOV AX, [SI]\\
+\hspace*{2em}CMP AX, [SI+2]\\
+\hspace*{2em}\qblank[5.5cm]{2}\hspace{0.5em}; 若AX不小于第2个数则转NEXT1\\
+\hspace*{2em}MOV AX, [SI+2]\\
+NEXT1: CMP AX, \qblank[3cm]{3}\\
+\hspace*{2em}JAE NEXT2\\
+\hspace*{2em}\qblank[5.5cm]{4}\\
+NEXT2: MOV \qblank[2.5cm]{5}, AX\\
+\hspace*{2em}MOV AH, 4CH\\
+\hspace*{2em}\qblank[3cm]{6}\\
+CODE ENDS\\
+END START
+}
+\end{tcolorbox}
+
+\answerarea[2]
+
+\end{enumerate}
+
+\subsection*{2023级新增题（与2024级本章题目不重合）}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=1.4em]
+
+\item \textbf{2023级 第4章 题1（编程题）}
+
+考察查表、分支结构。
+
+从键盘输入一个字符并在屏幕上显示，如果是“Esc”，那么退出程序；如果是十六进制数（0$\sim$9，a$\sim$f，A$\sim$F），那么显示其平方值；如果是其它字符，提示不是十六进制数。重复上述过程。
+
+效果可参考附图 1。
+
+提示：查找表的每项可以是 1 字节、2 字节、4 字节、8 字节、16 字节，这样便于查找。
+
+\answerarea[6]
+
+\textbf{考试化代码填空版：}
+
+请在下列程序空缺处填入合适的指令、寄存器、立即数、标号或一至两行代码。设子程序HEXVAL已实现：将AL中的十六进制字符转换为数值0$\sim$15并存入AL，若AL不是十六进制字符则置CF=1。
+
+\begin{tcolorbox}
+{\ttfamily
+DATA SEGMENT\\
+TAB~~~DB 16 DUP(16 DUP(?))~~; 平方值显示字符串查找表，每项16字节，以\$结尾\\
+MSG~~~DB 0DH,0AH,'Not a hex char!',0DH,0AH,'\$'\\
+DATA ENDS\\[0.3em]
+CODE SEGMENT\\
+ASSUME CS:CODE, DS:DATA\\
+START: MOV AX, DATA\\
+\hspace*{2em}MOV DS, AX\\
+AGAIN: MOV AH, \qblank[2cm]{1}\hspace{0.5em}; 键盘输入单字符并回显的DOS功能号\\
+\hspace*{2em}INT 21H\\
+\hspace*{2em}CMP AL, \qblank[2cm]{2}\hspace{0.5em}; 与Esc键的ASCII码比较\\
+\hspace*{2em}\qblank[4cm]{3}\hspace{0.5em}; 是Esc则转EXIT退出\\
+\hspace*{2em}CALL HEXVAL\\
+\hspace*{2em}\qblank[4cm]{4}\hspace{0.5em}; 不是十六进制字符则转NOTHEX\\
+\hspace*{2em}MOV AH, 0\\
+\hspace*{2em}MOV CL, 4\\
+\hspace*{2em}\qblank[4cm]{5}\hspace{0.5em}; 数值乘16，得到表内偏移量\\
+\hspace*{2em}LEA BX, TAB\\
+\hspace*{2em}\qblank[4cm]{6}\hspace{0.5em}; BX指向对应表项\\
+\hspace*{2em}MOV DX, BX\\
+\hspace*{2em}MOV AH, 09H\\
+\hspace*{2em}INT 21H\\
+\hspace*{2em}\qblank[4cm]{7}\hspace{0.5em}; 重复上述过程\\
+NOTHEX: LEA DX, MSG\\
+\hspace*{2em}MOV AH, 09H\\
+\hspace*{2em}INT 21H\\
+\hspace*{2em}JMP AGAIN\\
+EXIT:~~MOV AH, \qblank[2cm]{8}\\
+\hspace*{2em}INT 21H\\
+CODE ENDS\\
+END START
+}
+\end{tcolorbox}
+
+\answerarea[2]
+
+\item \textbf{2023级 第4章 题2（编程题）}
+
+考察移位、循环结构。
+
+从键盘输入一个字符并在屏幕上显示，给出其 ASCII 二进制表达式及其包含的 1 的个数，如果是“Esc”，那么退出程序。重复上述过程。
+\textbf{考试化代码填空版：}
+
+请在下列程序空缺处填入合适的指令、寄存器、立即数、标号或一至两行代码。
+
+\begin{tcolorbox}
+{\ttfamily
+AGAIN: MOV AH, 01H\hspace{0.5em}; 读入一个字符并回显\\
+\hspace*{2em}INT 21H\\
+\hspace*{2em}CMP AL, 1BH\hspace{0.5em}; 是否为Esc\\
+\hspace*{2em}JE~~EXIT\\
+\hspace*{2em}MOV BL, AL\hspace{0.5em}; 保存输入字符\\
+\hspace*{2em}MOV BH, 0\hspace{0.85em}; BH存放1的个数\\
+\hspace*{2em}MOV CX, \qblank[2cm]{1}\hspace{0.5em}; 循环次数为二进制位数\\
+NEXT:~~\qblank[4cm]{2}\hspace{0.5em}; BL左移1位，最高位移入CF\\
+\hspace*{2em}JC~~ONE\\
+\hspace*{2em}MOV DL, '0'\\
+\hspace*{2em}JMP DISP\\
+ONE:~~~MOV DL, \qblank[2cm]{3}\\
+\hspace*{2em}\qblank[4cm]{4}\hspace{0.5em}; 1的个数加1\\
+DISP:~~MOV AH, \qblank[2cm]{5}\hspace{0.5em}; 显示DL中单字符的DOS功能号\\
+\hspace*{2em}INT 21H\\
+\hspace*{2em}\qblank[4cm]{6}\hspace{0.5em}; 8位未输出完则继续循环\\
+\hspace*{2em}MOV DL, BH\\
+\hspace*{2em}ADD DL, \qblank[2cm]{7}\hspace{0.5em}; 个数转换为ASCII数字字符\\
+\hspace*{2em}MOV AH, 02H\\
+\hspace*{2em}INT 21H\\
+\hspace*{2em}JMP \qblank[2.5cm]{8}\\
+EXIT:~~MOV AH, 4CH\\
+\hspace*{2em}INT 21H
+}
+\end{tcolorbox}
+
+\item \textbf{2023级 第4章 题3（编程题，选做）}
+
+感兴趣的同学，把以上两题合二为一。
+
+把3张效果图（仿照示例图）截屏分别上传。把3个源程序压缩打包上传。
+
+\textbf{考试化代码填空版：}
+
+请在下列主控程序空缺处填入合适的指令或标号。设SHOWSQR、SHOWBIN分别为题1、题2中已实现的功能子程序，HEXVAL含义同题1。
+
+\begin{tcolorbox}
+{\ttfamily
+AGAIN: MOV AH, 01H\hspace{0.5em}; 读入一个字符并回显\\
+\hspace*{2em}INT 21H\\
+\hspace*{2em}CMP AL, \qblank[2cm]{1}\hspace{0.5em}; 是否为Esc\\
+\hspace*{2em}\qblank[4cm]{2}\hspace{0.5em}; 是则转EXIT\\
+\hspace*{2em}CALL HEXVAL\\
+\hspace*{2em}\qblank[4cm]{3}\hspace{0.5em}; 不是十六进制字符则转BINPART\\
+\hspace*{2em}CALL SHOWSQR\hspace{0.5em}; 显示平方值\\
+\hspace*{2em}JMP AGAIN\\
+BINPART: CALL SHOWBIN\hspace{0.5em}; 显示二进制表达式及1的个数\\
+\hspace*{2em}\qblank[4cm]{4}\\
+EXIT:~~MOV AH, \qblank[2cm]{5}\\
+\hspace*{2em}INT 21H
+}
+\end{tcolorbox}
+\end{enumerate}
+
+\subsection*{2022级新增题（与2024级本章题目不重合）}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=1.4em]
+
+\item \textbf{2022级 第4章 题14（编程题）}
+
+设内存中有10个互不相等的无符号数（字型），分别存放在DATA1开始的字单元中，编程将这10数从小到大排序，并存放在DATA2开始的内存字单元中。
+
+\textbf{考试化代码填空版：}
+
+请在下列程序空缺处填入合适的指令、寄存器、立即数、标号或一至两行代码。
+
+\begin{tcolorbox}
+{\ttfamily
+DATA SEGMENT\\
+DATA1 DW 1234H, 5678H, 9ABCH, 0DEF0H, 1357H,\\
+\hspace*{6em}2468H, 2345H, 0ABCH, 3456H, 2233H\\
+DATA2 DW 10 DUP(?)\\
+DATA ENDS\\[0.3em]
+CODE SEGMENT\\
+ASSUME CS:CODE, DS:DATA\\
+START: MOV AX, DATA\\
+\hspace*{2em}MOV DS, AX\\
+\hspace*{2em}; 先将DATA1中的10个字复制到DATA2\\
+\hspace*{2em}LEA SI, DATA1\\
+\hspace*{2em}LEA DI, \qblank[2.5cm]{1}\\
+\hspace*{2em}MOV CX, \qblank[2cm]{2}\\
+COPY:~~MOV AX, [SI]\\
+\hspace*{2em}MOV [DI], AX\\
+\hspace*{2em}ADD SI, 2\\
+\hspace*{2em}ADD DI, 2\\
+\hspace*{2em}\qblank[4cm]{3}\hspace{0.5em}; 循环复制10个字\\
+\hspace*{2em}; 对DATA2中的10个字冒泡排序（从小到大）\\
+\hspace*{2em}MOV CX, 9\hspace{0.5em}; 外循环趟数\\
+OLOOP: LEA SI, DATA2\\
+\hspace*{2em}MOV DX, CX\\
+ILOOP: MOV AX, [SI]\\
+\hspace*{2em}MOV BX, [SI+2]\\
+\hspace*{2em}CMP AX, BX\\
+\hspace*{2em}\qblank[4cm]{4}\hspace{0.5em}; 无需交换则转NOSWAP\\
+\hspace*{2em}MOV [SI], BX\\
+\hspace*{2em}\qblank[5.5cm]{5}\hspace{0.5em}; 完成相邻两数交换\\
+NOSWAP: ADD SI, 2\\
+\hspace*{2em}DEC DX\\
+\hspace*{2em}\qblank[4cm]{6}\hspace{0.5em}; 内循环未完则继续\\
+\hspace*{2em}\qblank[4cm]{7}\\
+\hspace*{2em}JNZ OLOOP\\
+\hspace*{2em}MOV AX, 4C00H\\
+\hspace*{2em}\qblank[3cm]{8}\\
+CODE ENDS\\
+END START
+}
+\end{tcolorbox}
+\end{enumerate}
+
+%==================== 第5章 ====================
+\section*{第5章 存储器}
+\addcontentsline{toc}{section}{第5章 存储器}
+
+\subsection*{2024级基础题}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=1.4em]
+
+\item \textbf{2024级 第5章 题1（单选题）}
+
+下列几种存储芯片中，存取速度最快和相同容量的价格最便宜的分别是（~~）
+
+\begin{tabular}{@{}p{0.24\textwidth}p{0.24\textwidth}p{0.24\textwidth}p{0.24\textwidth}@{}}
+A. SRAM,DRAM & B. DRAM,ROM & C. DRAM,SRAM & D. SRAM,EPROM
+\end{tabular}
+
+\item \textbf{2024级 第5章 题2（单选题）}
+
+若CPU访问由256K$\times$1b的DRAM芯片组成的512K$\times$8b的存储系统，则CPU最少需使用的地址引脚数、DRAM的地址引脚数和所需的片选信号数依次为
+
+\begin{tabular}{@{}p{0.24\textwidth}p{0.24\textwidth}p{0.24\textwidth}p{0.24\textwidth}@{}}
+A. 19, 18, 8 & B. 19, 9, 2 & C. 19, 18, 2 & D. 18, 9, 8
+\end{tabular}
+
+\item \textbf{2024级 第5章 题3（单选题）}
+
+内存又称主存，相对于外存来说，它的特点是（~~）
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 存储容量小，价格低，存取速度慢
+\item 存储容量大，价格低，存取速度快
+\item 存储容量大，价格高，存取速度快
+\item 存储容量小，价格高，存取速度快
+\end{enumerate}
+
+\item \textbf{2024级 第5章 题4（单选题）}
+
+若由1K$\times$1b的RAM芯片组成一个容量为8K字（16位）的存储器时，需要该芯片的个数为（~~）
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 256片 & B. 64片 & C. 128片 & D. 32片
+\end{tabular}
+
+\item \textbf{2024级 第5章 题5（单选题）}
+
+若由2K$\times$1b的RAM芯片组成一个容量为4K字（16位）的存储器时，需要该芯片的个数为（~~）
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 64片 & B. 256片 & C. 32片 & D. 128片
+\end{tabular}
+
+\item \textbf{2024级 第5章 题6（单选题）}
+
+EPROM不同于ROM，是因为（~~）
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item EPROM断电后信息丢失
+\item EPROM可以多次改写
+\item EPROM只能读不能写
+\item EPROM只能改写一次
+\end{enumerate}
+
+\item \textbf{2024级 第5章 题7（单选题）}
+
+在下列多组存储器中，断电或关机后信息仍保留的是（~~）
+
+\begin{tabular}{@{}p{0.24\textwidth}p{0.24\textwidth}p{0.24\textwidth}p{0.24\textwidth}@{}}
+A. RAM、ROM & B. ROM、EPROM & C. SRAM、DRAM & D. PROM、RAM
+\end{tabular}
+
+\item \textbf{2024级 第5章 题8（填空题）}
+
+计算机的内存一般是由 \qblank[2.2cm]{1} 存储器和 \qblank[2.2cm]{2} 存储器构成的。
+
+\item \textbf{2024级 第5章 题9（填空题）}
+
+用32片4K$\times$4b的存储芯片构成字长为8位的存储系统的容量为 \qblank[2cm]{1} KB，最少共需寻址线 \qblank[2cm]{2} 根。
+
+\item \textbf{2024级 第5章 题10（填空题）}
+
+用16片2K$\times$2b的存储芯片构成16位字长的存储系统的容量为 \qblank[2cm]{1} KB，最少共需寻址线 \qblank[2cm]{2} 根。
+
+\item \textbf{2024级 第5章 题11（填空题）}
+
+存储器是计算机中的记忆设备，主要用来存放 \qblank[2.2cm]{1} 和 \qblank[2.2cm]{2}
+
+\item \textbf{2024级 第5章 题12（简答题）}
+
+利用全地址译码将6264芯片接到8088系统总线上，使其所占地址范围为42000H$\sim$43FFFH。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{2024-5-12.png}
+\end{figure}
+
+\answerarea[10]
+
+\item \textbf{2024级 第5章 题13（简答题）}
+
+设有一个具有15位地址和16位字长的存储器，试计算：
+
+（1）该存储器能存储多少字节信息？
+
+（2）如果存储器由2K$\times$4b的RAM芯片组成，需多少RAM芯片？需多少位地址进行芯片选择？
+
+\answerarea[8]
+
+\item \textbf{2024级 第5章 题14（简答题）}
+
+设有一个具有14位地址和8位字长的存储器，试计算：
+
+（1）该存储器能存储多少字节信息？
+
+（2）如果存储器由2K$\times$4b的RAM芯片组成，需多少RAM芯片？需多少位地址进行芯片选择？
+
+\answerarea[8]
+
+\item \textbf{2024级 第5章 题15（简答题）}
+
+某微机有8条数据线、16条地址线，现用SRAM 2114（容量为1K$\times$4b）存储芯片组成存储系统。问采用线译码方式时，系统的最大存储容量是多少？此时需要多少个2114存储芯片？
+
+\answerarea[8]
+
+\item \textbf{2024级 第5章 题16（简答题）}
+
+某微机系统中，CPU和EPROM的连接如图所示，求此存储芯片的存储容量及地址空间范围。
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{2024-5-16.png}
+\end{figure}
+
+\answerarea[8]
+
+\end{enumerate}
+
+
+%==================== 第6章 ====================
+\section*{第6章 输入输出与中断}
+\addcontentsline{toc}{section}{第6章 输入输出与中断}
+
+\subsection*{2024级基础题}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=1.4em]
+
+\item \textbf{2024级 第6章 题1（单选题）}
+
+8086/8088中断类型号为50H的中断服务程序入口地址存放在中断向量表中的起始地址是（~~）。
+
+\begin{tabular}{@{}p{0.24\textwidth}p{0.24\textwidth}p{0.24\textwidth}p{0.24\textwidth}@{}}
+A. 0000:0140H & B. DS:0050H & C. 0000:0050H & D. DS:0140H
+\end{tabular}
+
+\item \textbf{2024级 第6章 题2（单选题）}
+
+一片中断控制器8259A能管理（~~）级硬件中断。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 10 & B. 2 & C. 64 & D. 8
+\end{tabular}
+
+\item \textbf{2024级 第6章 题3（单选题）}
+
+某中断程序入口地址值填写在中断向量表的0084H$\sim$0087H存储单元中，则该中断对应的中断类型号一定是（~~）。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 20H & B. 21H & C. 84H & D. 23H
+\end{tabular}
+
+\item \textbf{2024级 第6章 题4（单选题）}
+
+有一8086系统的中断向量表，在0000H:0038H单元开始依次存放56H、0CEH、12H和0F8H四个字节，该向量对应的中断类型码和中断服务程序的入口地址分别为（~~）。
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 0FH、0F812H:0CE56H
+\item 0FH、0CE56H:0F812H
+\item 0EH、0F812H:0CE56H
+\item 0EH、0CE56H:0F812H
+\end{enumerate}
+
+\item \textbf{2024级 第6章 题5（单选题）}
+
+在查询传送方式中，CPU要对外设进行读出或写入操作前，必须先对外设（~~）
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 发控制命令
+\item 进行状态检测
+\item 发I/O端口地址
+\item 发读/写命令
+\end{enumerate}
+
+\item \textbf{2024级 第6章 题6（单选题）}
+
+“INT n”指令中断是（~~）。
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 由系统断电引起的
+\item 可用IF标志位屏蔽的
+\item 通过软件调用的内部中断
+\item 由外部设备请求产生
+\end{enumerate}
+
+\item \textbf{2024级 第6章 题7（单选题）}
+
+在8086系统中，规定中断向量表存放于内存中（~~）所在地址的内存单元。
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 0FF00H$\sim$0FFFFH
+\item 7F000H$\sim$7F3FFH
+\item 00000H$\sim$003FFH
+\item 80000H$\sim$803FFH
+\end{enumerate}
+
+\item \textbf{2024级 第6章 题8（单选题）}
+
+8086 CPU响应非屏蔽中断，其中断类型号是由（~~）的。
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 中断控制器8259提供
+\item CPU自动产生
+\item 外设提供
+\item 指令码中给定
+\end{enumerate}
+
+\item \textbf{2024级 第6章 题9（单选题）}
+
+8259A可编程中断控制器中的中断服务寄存器ISR用于（~~）
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 记忆正在处理中的中断
+\item 允许向CPU发中断请求
+\item 禁止向CPU发中断请求
+\item 存放从外设来的中断请求信号
+\end{enumerate}
+
+\item \textbf{2024级 第6章 题10（单选题）}
+
+两片8259A连接成级联缓冲方式可管理（~~）个可屏蔽中断。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 15 & B. 8 & C. 9 & D. 16
+\end{tabular}
+
+\item \textbf{2024级 第6章 题11（填空题）}
+
+CPU在执行\texttt{OUT DX,AL}指令时，$M/\overline{IO}$引脚为 \qblank[1.8cm]{1} 电平，$\overline{RD}$引脚为 \qblank[1.8cm]{2} 电平，$\overline{WR}$引脚为 \qblank[1.8cm]{3} 电平。
+
+\item \textbf{2024级 第6章 题12（填空题）}
+
+中断向量是中断服务程序的入口地址，每个中断向量占 \qblank[2cm]{1} 个字节
+
+\item \textbf{2024级 第6章 题13（填空题）}
+
+中断系统可处理多个不同的中断，每个中断对应一个 \qblank[2.5cm]{1} 码。CPU根据某条指令或某个状态标志的设置而产生的中断称为 \qblank[2cm]{2} 中断。
+
+\item \textbf{2024级 第6章 题14（填空题）}
+
+若在0000: 0008H开始的4个字节中分别存放的是12H,22H,36H,45H，则对应的中断类型号为2的中断服务程序入口地址为 \qblank[3.2cm]{1}
+
+\item \textbf{2024级 第6章 题15（填空题）}
+
+CPU通过接口与外设之间交换的信息包括数据信息、状态信息和 \qblank[2.5cm]{1}，这三种信息通常都是通过CPU的 \qblank[2cm]{2} 总线来传输的。
+
+\item \textbf{2024级 第6章 题16（填空题）}
+
+微机系统中数据传送的控制方式有三种，其中程序控制方式的数据传送又分为无条件传送、 \qblank[2.5cm]{1} 和中断传送。
+
+\item \textbf{2024级 第6章 题17（填空题）}
+
+可屏蔽中断的优先级比不可屏蔽中断的优先级 \qblank[2cm]{1}
+
+\item \textbf{2024级 第6章 题18（填空题）}
+
+8086的中断系统可处理 \qblank[2cm]{1} 个不同的中断。
+
+\item \textbf{2024级 第6章 题19（简答题）}
+
+8259A的ICW2设置了中断类型码的哪几位？说明对8259A分别设置ICW2为30H,38H有什么差别？
+
+\answerarea[6]
+
+\item \textbf{2024级 第6章 题20（简答题）}
+
+简述DMA工作方式的主要特点。
+
+\answerarea[6]
+
+\item \textbf{2024级 第6章 题21（简答题）}
+
+什么是中断？简述中断的处理过程。
+
+\answerarea[7]
+
+\item \textbf{2024级 第6章 题22（简答题）}
+
+简述CPU在程序查询方式和中断方式中所处的地位。
+
+\answerarea[6]
+
+\item \textbf{2024级 第6章 题23（简答题）}
+
+CPU与外设之间有哪几种传送方式？各有什么特点？
+
+\answerarea[8]
+
+\item \textbf{2024级 第6章 题24（简答题）}
+
+若8086系统采用单片8259A，其中断类型码为42H，试问其中断向量表的中断向量地址是多少？这个中断源应连向IRR的哪一个输入端？若中断服务程序的入口地址为CB08H: 4C11H，则其向量区对应的4个单元的值依次为多少？
+
+\answerarea[8]
+
+\end{enumerate}
+
+\subsection*{2023级新增题（与2024级本章题目不重合）}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=1.4em]
+
+\item \textbf{2022/2023级 第6章 2022题15 / 2023填空题4（填空题）}
+
+不可屏蔽中断的优先级比可屏蔽中断的优先级 \qblank[2cm]{1}。
+
+
+\item \textbf{2022/2023级 第6章 2022题10 / 2023填空题6（填空题）}
+
+CPU在执行\texttt{IN AL,DX}指令时，$M/\overline{}{}IO$引脚为 \qblank[1.8cm]{1} 电平，$\overline{RD}$引脚为 \qblank[1.8cm]{2} 电平，$\overline{WR}$引脚为 \qblank[1.8cm]{3} 电平。
+
+\end{enumerate}
+
+%==================== 第7章 ====================
+\section*{第7章 并行接口}
+\addcontentsline{toc}{section}{第7章 并行接口}
+
+\subsection*{2024级基础题}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=1.4em]
+
+\item \textbf{2024级 第7章 题1（单选题）}
+
+若8255A的方式控制字为10001100B，则工作在输入方式的是（~~）
+
+\begin{tabular}{@{}p{0.24\textwidth}p{0.24\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. C口低4位 & B. C口高4位 & C. B口 & D. A口
+\end{tabular}
+
+\item \textbf{2024级 第7章 题2（单选题）}
+
+8255A的方式选择控制字为8FH，其含义是（~~）
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item A、B、C口全为输入
+\item A口为输出，其他口为输入
+\item A、B、C口均为方式0，输出
+\item A、B口为方式0
+\end{enumerate}
+
+\item \textbf{2024级 第7章 题3（单选题）}
+
+若8255A的地址范围为600H$\sim$603H，则方式控制字从（~~）地址送入
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 602H & B. 600H & C. 603H & D. 601H
+\end{tabular}
+
+\item \textbf{2024级 第7章 题4（单选题）}
+
+通过8255A的端口A实现双机数据通信时，其工作方式可以设置为（~~）
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 都不能 & B. 方式0 & C. 方式2 & D. 方式1
+\end{tabular}
+
+\item \textbf{2024级 第7章 题5（单选题）}
+
+并行接口芯片8255A被设定为方式2时，其工作的I/O口（~~）
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 仅能作输入口使用
+\item 仅能作输出口使用
+\item 仅能作不带控制信号的输入口或输出口使用
+\item 既能作输入口，也能作输出口使用
+\end{enumerate}
+
+\item \textbf{2024级 第7章 题6（单选题）}
+
+一个LED数码显示器以共阴极方式连接，段码abcdefg依次与数据总线D0$\sim$D6相连，DP与D7相连，显示字符“F”的段码值应为（~~）
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 9EH & B. 71H & C. 8EH & D. 79H
+\end{tabular}
+
+\item \textbf{2024级 第7章 题7（单选题）}
+
+某设备采用8255A芯片作为数据传送口，若芯片的A口地址为0F4H，则当CPU执行输出指令访问0F5H端口时，其操作为（~~）
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 数据从端口C送数据总线
+\item 控制字送控制字寄存器
+\item 数据从数据总线送端口C
+\item 数据从数据总线送端口B
+\end{enumerate}
+
+\item \textbf{2024级 第7章 题8（单选题）}
+
+8255A能实现双向传送功能的工作方式为（~~）
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 方式2 & B. 方式1 & C. 方式0 & D. 方式3
+\end{tabular}
+
+\item \textbf{2024级 第7章 题9（填空题）}
+
+8255A端口选择信号A1A0= \qblank[2cm]{1} 时，为选中端口B
+
+\item \textbf{2024级 第7章 题10（填空题）}
+
+8255A并行接口电路可编程工作在基本输入/输出、 \qblank[2.2cm]{1} 输入/输出方式和 \qblank[2.2cm]{2} 方式
+
+\item \textbf{2024级 第7章 题11（填空题）}
+
+8255A的三个数据端口分为两组来控制，端口A和端口C的 \qblank[2cm]{1} 4位作为A组
+
+\item \textbf{2024级 第7章 题12（填空题）}
+
+多位LED数码管显示的工作方式分为静态显示和 \qblank[2cm]{1} 显示
+
+\item \textbf{2024级 第7章 题13（填空题）}
+
+8255A端口C的按位置位复位功能是由控制字中的D7= \qblank[2cm]{1} 来决定的
+
+\item \textbf{2024级 第7章 题14（填空题）}
+
+8255A可以允许中断请求的工作方式有 \qblank[2.2cm]{1} 和 \qblank[2.2cm]{2}
+
+\item \textbf{2024级 第7章 题15（填空题）}
+
+8255A的三个端口中，能够工作于三种工作方式的是端口 \qblank[2cm]{1}
+
+\item \textbf{2024级 第7章 题16（填空题）}
+
+当8255A的控制字最高位D7=1时，表示该控制字为 \qblank[2.5cm]{1} 控制字
+
+\item \textbf{2024级 第7章 题17（简答题）}
+
+当数据从8255A的端口C读入CPU时，8255A的控制信号$\overline{CS}$，$\overline{RD}$，$\overline{WR}$，A0和A1分别为什么电平？
+
+\answerarea[5]
+
+\item \textbf{2024级 第7章 题18（简答题）}
+
+设8255A的控制端口地址为4007H，将$PC_4$置0，$PC_2$置1，其他位不变，试编写该程序段。
+\textbf{考试化代码填空版：}
+
+请在下列程序空缺处填入合适的指令、端口地址或控制字。
+
+\begin{tcolorbox}
+{\ttfamily
+MOV DX, \qblank[2.5cm]{1}\hspace{0.5em}; 8255A控制端口地址\\
+MOV AL, \qblank[2.5cm]{2}\hspace{0.5em}; PC4置0的按位置位/复位控制字\\
+OUT DX, AL\\
+MOV AL, \qblank[2.5cm]{3}\hspace{0.5em}; PC2置1的按位置位/复位控制字\\
+\qblank[3.5cm]{4}
+}
+\end{tcolorbox}
+
+\item \textbf{2024级 第7章 题19（简答题）}
+
+设8255A的端口地址为8000H$\sim$8003H，要求：A口工作在方式1输入，B口工作在方式0输出，C口用作基本输入口，试完成它的初始化编程。
+\textbf{考试化代码填空版：}
+
+请在下列程序空缺处填入合适的内容。
+
+\begin{tcolorbox}
+{\ttfamily
+; 方式选择控制字：D7=1；A口方式1输入：D6D5=\qblank[1.5cm]{1}，D4=\qblank[1cm]{2}\\
+; B口方式0输出：D2=0，D1=0；C口作输入口：D3=1，D0=1\\
+MOV DX, \qblank[2.5cm]{3}\hspace{0.5em}; 控制端口地址\\
+MOV AL, \qblank[2.5cm]{4}\hspace{0.5em}; 方式选择控制字\\
+\qblank[3.5cm]{5}
+}
+\end{tcolorbox}
+
+\item \textbf{2024级 第7章 题20（简答题）}
+
+动态显示预存在显示缓冲器中的数字为“123456”，6位数码管为共阴极数码管，设8255A端口地址为4000H$\sim$4003H，C端口未用，电路连接如下图，试编写该程序段。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{2024-7-20.png}
+\end{figure}
+
+\answerarea[8]
+
+\textbf{考试化代码填空版：}
+
+请在下列程序空缺处填入合适的指令、端口地址、控制字或标号。
+
+\begin{tcolorbox}
+{\ttfamily
+\hspace*{2em}MOV DX, 4003H\hspace{0.5em}; 控制端口\\
+\hspace*{2em}MOV AL, \qblank[2.5cm]{1}\hspace{0.5em}; 方式控制字：A、B口均为方式0输出\\
+\hspace*{2em}OUT DX, AL\\
+DISP:~~MOV SI, OFFSET BUF\\
+\hspace*{2em}MOV DI, OFFSET BITTAB\\
+\hspace*{2em}MOV CX, \qblank[2cm]{2}\hspace{0.5em}; 显示位数\\
+NEXT:~~MOV AL, [SI]\\
+\hspace*{2em}MOV BX, OFFSET SEGTAB\\
+\hspace*{2em}\qblank[3cm]{3}\hspace{0.5em}; 查段码表\\
+\hspace*{2em}MOV DX, \qblank[2.5cm]{4}\hspace{0.5em}; A口地址，输出段码\\
+\hspace*{2em}OUT DX, AL\\
+\hspace*{2em}MOV AL, [DI]\\
+\hspace*{2em}MOV DX, 4001H\hspace{0.5em}; B口地址，输出位选码\\
+\hspace*{2em}\qblank[3.5cm]{5}\\
+\hspace*{2em}CALL \qblank[2.5cm]{6}\hspace{0.5em}; 延时\\
+\hspace*{2em}INC SI\\
+\hspace*{2em}INC DI\\
+\hspace*{2em}\qblank[3.5cm]{7}\hspace{0.5em}; 6位未显示完则继续\\
+\hspace*{2em}JMP DISP\\[0.3em]
+SEGTAB DB 3FH,06H,5BH,4FH,66H,6DH,7DH,07H,7FH,6FH\\
+BUF~~~~DB 1,2,3,4,5,6\\
+BITTAB DB 20H,10H,08H,04H,02H,01H
+}
+\end{tcolorbox}
+
+\end{enumerate}
+
+\subsection*{2023级新增题（与2024级本章题目不重合）}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=1.4em]
+
+\item \textbf{2022/2023级 第7章 2022题5 / 2023题1（单选题）}
+
+一个LED数码显示器以共阳极方式连接，段码abcdefg依次与数据总线D0$\sim$D6相连，DP与D7相连，显示字符“F”的段码值应为（~~）
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 8EH & B. 79H & C. 61H & D. 9EH
+\end{tabular}
+
+\end{enumerate}
+
+%==================== 第8章 ====================
+\section*{第8章 串行接口}
+\addcontentsline{toc}{section}{第8章 串行接口}
+
+\subsection*{2024级基础题}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=1.4em]
+
+\item \textbf{2024级 第8章 题1（单选题）}
+
+在串行通信中，使用波特率来表示数据的传输速率，它是指（~~）
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 每秒传送的字符数
+\item 每分钟传送的字符数
+\item 每秒传送的字节数
+\item 每秒传送的位数
+\end{enumerate}
+
+\item \textbf{2024级 第8章 题2（单选题）}
+
+对于串行接口，其主要功能为（~~）
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 仅串行数据到并行数据的转换
+\item 输入时将并行数据转换为串行数据，输出时将串行数据转换为并行数据
+\item 输入时将串行数据转换为并行数据，输出时将并行数据转换为串行数据
+\item 仅并行数据到串行数据的转换
+\end{enumerate}
+
+\item \textbf{2024级 第8章 题3（单选题）}
+
+异步通信区别于同步通信的主要特点是（~~）
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 字符发送速率由波特率确定
+\item 通信双方需要同步字符
+\item 字符之间的间隔时间长度应相同
+\item 每个字符的发送是独立的
+\end{enumerate}
+
+\item \textbf{2024级 第8章 题4（单选题）}
+
+在异步串行通信中，常采用的校验方法是（~~）
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 奇偶校验
+\item 循环冗余码校验
+\item 双重奇偶校验
+\item 海明码校验
+\end{enumerate}
+
+\item \textbf{2024级 第8章 题5（单选题）}
+
+异步通信传输信息时，其特点是（~~）
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 每个字符的发送是独立的
+\item 通信双方不必同步
+\item 字符发送速率由波特率确定
+\item 字符之间的传输时间长度相同
+\end{enumerate}
+
+\item \textbf{2024级 第8章 题6（单选题）}
+
+下列有关异步串行通信的叙述中，正确的是（~~）
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 发送方与接收方无须同步
+\item 奇偶校验位的作用是检错与纠错
+\item 远程终端一定要通过MODEM才能与主机相连接
+\item 在全双工方式下，收发双方只需要一根线相连
+\end{enumerate}
+
+\item \textbf{2024级 第8章 题7（单选题）}
+
+同步通信传输信息时，其特点是（~~）
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 字符发送速率由数据波特率确定
+\item 通信双方必须同步
+\item 每个字符的发送不是独立的
+\item 字符之间的传输时间长度可不同
+\end{enumerate}
+
+\item \textbf{2024级 第8章 题8（单选题）}
+
+串行接口中，并行数据和串行数据的转换是利用（~~）实现的
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.26\textwidth}p{0.26\textwidth}p{0.22\textwidth}@{}}
+A. 锁存器 & B. A/D转换器 & C. 移位寄存器 & D. 数据寄存器
+\end{tabular}
+
+\item \textbf{2024级 第8章 题9（填空题）}
+
+串行接口中，并行数据和串行数据的转换是利用 \qblank[2.8cm]{1} 实现的
+
+\item \textbf{2024级 第8章 题10（填空题）}
+
+数据在传送线上一位一位地依次传送，称为 \qblank[2.2cm]{1} 传送方式
+
+\item \textbf{2024级 第8章 题11（填空题）}
+
+在串行通信中有两种基本的通信方式，即 \qblank[2.8cm]{1} 和同步通信
+
+\item \textbf{2024级 第8章 题12（填空题）}
+
+在串行通信中，使用波特率来表示数据的传输速率，它是指 \qblank[3.5cm]{1}
+
+\item \textbf{2024级 第8章 题13（填空题）}
+
+在串行通信数据传送中，通常传送方式有单工、半双工和 \qblank[2.2cm]{1} 等三种
+
+\item \textbf{2024级 第8章 题14（简答题）}
+
+异步通信中，异步的含义是什么？
+
+\answerarea[5]
+
+\item \textbf{2024级 第8章 题15（简答题）}
+
+何为波特率？设数据传送的速率是120字符/s，而每一个字符格式中，数据位7位，停止位、校验位各1位，则传送的波特率为多少？
+
+\answerarea[7]
+
+\end{enumerate}
+
+\subsection*{2023级（2022级）新增题（与2024级本章题目不重合）}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=1.4em]
+
+\item \textbf{2022/2023级 第8章 2022题15 / 2023题14（简答题）}
+
+某系统采用异步串行方式与外设通信，发送字符格式由1位起始位、7个数据位、1个奇偶校验位和2个停止位组成，波特率为1200bps。问，该系统每分钟发送多少个字符？若波特率因子为16，发送时钟频率为多少？
+
+\answerarea[7]
+
+\end{enumerate}
+
+%==================== 第9章 ====================
+\section*{第9章 计数定时器}
+\addcontentsline{toc}{section}{第9章 计数定时器}
+
+\subsection*{2024级基础题}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=1.4em]
+
+\item \textbf{2024级 第9章 题1（单选题）}
+
+若8253处于计数过程中，CPU要对它装入新的初值，下列说法正确的是（~~）
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 8253允许编程，是否影响当前的计数过程随工作方式而变
+\item 8253允许编程，但不改变当前的计数过程
+\item 8253禁止编程
+\item 8253允许编程，并改变当前的计数过程
+\end{enumerate}
+
+\item \textbf{2024级 第9章 题2（单选题）}
+
+8253的定时与计数（~~）。
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 是两种不同的工作方式
+\item 实质相同，只是所加的计数脉冲要求不同
+\item 定时只加脉冲信号，不设计数值
+\item 从各自的控制端口设置
+\end{enumerate}
+
+\item \textbf{2024级 第9章 题3（单选题）}
+
+8253通常在（~~）门控信号GATE被采样。
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item $\overline{WR}$信号的上升沿
+\item 时钟脉冲的下降沿
+\item 时钟脉冲的上升沿
+\item $\overline{WR}$信号的下降沿
+\end{enumerate}
+
+\item \textbf{2024级 第9章 题4（单选题）}
+
+下列工作方式中，8253初始化编程后能连续计数的是（~~）。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 方式5 & B. 方式0 & C. 方式2 & D. 方式1
+\end{tabular}
+
+\item \textbf{2024级 第9章 题5（单选题）}
+
+8253计时器在（~~）做减1计数。
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 时钟脉冲的下降沿
+\item 时钟脉冲的上升沿
+\item $\overline{WR}$信号的上升沿
+\item $\overline{WR}$信号的下降沿
+\end{enumerate}
+
+
+\item \textbf{2024级 第9章 题6（单选题）}
+
+8253计数器二进制计数时所能容纳的最大初始值为（~~）
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 9999 & B. 65536 & C. 65535 & D. 10000
+\end{tabular}
+
+\item \textbf{2024级 第9章 题7（填空题）}
+
+8253有三条写命令，分别是 \qblank[2.8cm]{1}、\qblank[2.8cm]{2}、\qblank[2.8cm]{3}。
+
+\item \textbf{2024级 第9章 题8（填空题）}
+
+8253工作于方式3时，当计数初值为 \qblank[2cm]{1} 数时，输出OUT为对称方波；当计数初值为 \qblank[2cm]{2} 数时，输出OUT为近似对称方波。
+
+\item \textbf{2024级 第9章 题9（填空题）}
+
+在微机应用系统中，实现定时或延时可采用三种方法实现： \qblank[2.8cm]{1}、\qblank[2.8cm]{2}、\qblank[2.8cm]{3}。
+
+\item \textbf{2024级 第9章 题10（简答题）}
+
+8253的定时器0的连接如图1所示，试回答下列问题：
+
+（1）定时器0工作于何种工作方式？工作方式的名称是什么？
+
+（2）写出定时器0的计数初值。
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{2024-9-10.png}
+    \caption{}
+\end{figure}
+
+\answerarea[8]
+
+\item \textbf{2024级 第9章 题11（简答题）}
+
+系统中有一片8253，其端口地址分别为A28H、A2AH、A2CH、A2EH，试对8253编写初始化程序。计数器0高8位计数，计数值为6000，BCD计数，设置为方式3；计数器2高、低8位计数，计数值为1000，二进制计数，设置为方式2。
+
+\textbf{考试化代码填空版：}
+
+请在下列程序空缺处填入合适的控制字、端口地址、数值或指令。
+
+\begin{tcolorbox}
+{\ttfamily
+; 计数器0：只写高8位、方式3、BCD计数\\
+MOV DX, 0A2EH\hspace{0.5em}; 控制字端口\\
+MOV AL, \qblank[2.5cm]{1}\hspace{0.5em}; 计数器0控制字\\
+OUT DX, AL\\
+MOV DX, \qblank[2.5cm]{2}\hspace{0.5em}; 计数器0数据端口\\
+MOV AL, \qblank[2.5cm]{3}\hspace{0.5em}; 写入计数初值的高8位\\
+OUT DX, AL\\[0.3em]
+; 计数器2：先低后高写入16位、方式2、二进制计数\\
+MOV DX, 0A2EH\\
+MOV AL, \qblank[2.5cm]{4}\hspace{0.5em}; 计数器2控制字\\
+OUT DX, AL\\
+MOV DX, 0A2CH\hspace{0.5em}; 计数器2数据端口\\
+MOV AX, \qblank[2.5cm]{5}\hspace{0.5em}; 计数初值\\
+OUT DX, AL\hspace{0.5em}; 先写低8位\\
+MOV AL, AH\\
+\qblank[3.5cm]{6}\hspace{0.5em}; 再写高8位
+}
+\end{tcolorbox}
+
+\answerarea[2]
+
+\item \textbf{2024级 第9章 题12（简答题）}
+
+对计数器2初始化，使其工作于方式2，采用BCD码计数，计数初值为8050，设8253的端口地址为84H$\sim$87H。
+
+（1）编写初始化程序。
+
+（2）若要在计数过程中读出当前计数值，编写初始化程序？
+
+\answerarea[6]
+
+\textbf{考试化代码填空版：}
+
+请在下列程序空缺处填入合适的控制字、端口地址、数值或指令。
+
+\begin{tcolorbox}
+{\ttfamily
+; (1) 初始化：计数器2、先低后高写入、方式2、BCD计数\\
+MOV AL, \qblank[2.5cm]{1}\hspace{0.5em}; 计数器2初始化控制字\\
+OUT \qblank[2cm]{2}, AL\hspace{0.5em}; 控制字端口\\
+MOV AL, \qblank[2.5cm]{3}\hspace{0.5em}; 计数初值低8位\\
+OUT 86H, AL\\
+MOV AL, \qblank[2.5cm]{4}\hspace{0.5em}; 计数初值高8位\\
+OUT 86H, AL\\[0.3em]
+; (2) 锁存并读出计数器2当前计数值\\
+MOV AL, \qblank[2.5cm]{5}\hspace{0.5em}; 计数器2锁存命令控制字\\
+OUT 87H, AL\\
+\qblank[3.5cm]{6}\hspace{0.5em}; 读入当前计数值低8位\\
+MOV BL, AL\\
+IN~~AL, 86H\hspace{0.5em}; 读入当前计数值高8位\\
+MOV BH, AL\hspace{0.5em}; BH:BL即为当前计数值
+}
+\end{tcolorbox}
+
+\answerarea[2]
+
+\end{enumerate}
+
+\subsection*{2023级（2022级）新增题（与2024级本章题目不重合）}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=1.4em]
+
+\item \textbf{2022/2023级 第9章 2022题11 / 2023简答题（按序为题10）（简答题）}
+
+已知8253的两个通道CLK0=2MHz、CLK1=1kHz，现系统要求8253的OUT1产生0.5s的定时方波信号，如图2所示。
+
+（1）说明两个通道的工作方式并计算计数初值。
+
+（2）编写8253的初始化程序（8253的端口地址为84H$\sim$87H，均采用二进制计数）。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{2023-9.png}
+\end{figure}
+\textbf{考试化代码填空版：}
+
+请在下列程序空缺处填入合适的控制字、计数初值、端口地址或指令。
+
+\begin{tcolorbox}
+{\ttfamily
+; 通道0：方式3，输出送通道1的CLK；通道1：方式3，输出0.5s方波\\
+MOV AL, \qblank[2.8cm]{1}\hspace{0.5em}; 通道0控制字（先低后高、方式3、二进制）\\
+OUT 87H, AL\\
+MOV AX, \qblank[2.8cm]{2}\hspace{0.5em}; 通道0计数初值\\
+OUT \qblank[2cm]{3}, AL\hspace{0.5em}; 通道0数据端口，先写低8位\\
+MOV AL, AH\\
+OUT 84H, AL\\[0.3em]
+MOV AL, \qblank[2.8cm]{4}\hspace{0.5em}; 通道1控制字\\
+OUT 87H, AL\\
+MOV AX, \qblank[2.8cm]{5}\hspace{0.5em}; 通道1计数初值\\
+OUT 85H, AL\\
+\qblank[3cm]{6}\\
+OUT 85H, AL
+}
+\end{tcolorbox}
+
+\answerarea[2]
+
+\end{enumerate}
+
+%==================== 第10章 ====================
+\section*{第10章 数模/模数转换}
+\addcontentsline{toc}{section}{第10章 数模/模数转换}
+
+\subsection*{2024级基础题}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=1.4em]
+
+\item \textbf{2024级 第10章 题1（单选题）}
+
+A/D转换器的分辨率与转换精度的关系是（~~）。
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 分辨率与转换精度没有关系
+\item 分辨率越高，转换精度越低
+\item 分辨率高，其转换精度不一定高
+\item 分辨率高，转换精度一定高
+\end{enumerate}
+
+\item \textbf{2024级 第10章 题2（单选题）}
+
+当CPU使用中断方式从A/D转换器读取数据时，A/D转换器向CPU发出中断请求的信号是（~~）。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. START & B. OE & C. EOC & D. INTR
+\end{tabular}
+
+\item \textbf{2024级 第10章 题3（单选题）}
+
+反映一个D/A转换器稳定性的技术指标是（~~）。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 分辨率 & B. 转换速度 & C. 精度 & D. 输出阻抗
+\end{tabular}
+
+\item \textbf{2024级 第10章 题4（单选题）}
+
+启动ADC0809芯片开始进行A/D转换的方法是（~~）。
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item ALE引脚输入一个正脉冲
+\item START引脚输入一个正脉冲
+\item ALE引脚在A/D转换期间一直为高电平
+\item START引脚在A/D转换期间一直为高电平
+\end{enumerate}
+
+\item \textbf{2024级 第10章 题5（单选题）}
+
+10位D/A转换器的分辨率能给出满量程电压的（~~）
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 1/10 & B. 1/512 & C. 1/256 & D. 1/1024
+\end{tabular}
+
+\item \textbf{2024级 第10章 题6（填空题）}
+
+A/D转换器ADC0809为 \qblank[2.5cm]{1} 型的A/D转化器，当其参考电压为5V时，其量化误差为 \qblank[2cm]{2} mV
+
+\item \textbf{2024级 第10章 题7（填空题）}
+
+模/数转化器的性能指标主要有： \qblank[2.5cm]{1}、\qblank[2.5cm]{2}、\qblank[2.5cm]{3} 和量程。
+
+\item \textbf{2024级 第10章 题8（填空题）}
+
+数/模转化器的性能指标主要有： \qblank[2.5cm]{1}、\qblank[2.5cm]{2}、\qblank[2.5cm]{3}。
+
+\end{enumerate}
+
+\subsection*{2023级新增题（与2024级本章题目不重合）}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=1.4em]
+
+\item \textbf{2022/2023级 第10章 2022题11 / 2023简答题（按序为题7）（简答题）}
+
+如图是ADC0809和微处理器直接连接的示意图。设ADC0809的端口地址为85H，转换结束延迟采用软件延迟，延迟程序为Delay。试写出从输入通道IN6读入一模拟量经ADC0809转换后进入微处理器的程序段。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{2023-10.png}
+\end{figure}
+
+\answerarea[5]
+
+\textbf{考试化代码填空版：}
+
+请在下列程序空缺处填入合适的通道号、端口地址或指令。
+
+\begin{tcolorbox}
+{\ttfamily
+MOV AL, \qblank[2.5cm]{1}\hspace{0.5em}; 输入通道IN6的通道号\\
+OUT \qblank[2cm]{2}, AL\hspace{0.5em}; 写入通道号并启动A/D转换\\
+CALL \qblank[2.5cm]{3}\hspace{0.5em}; 软件延时，等待转换结束\\
+\qblank[3.5cm]{4}\hspace{0.5em}; 读入转换结果\\
+HLT
+}
+\end{tcolorbox}
+
+\answerarea[2]
+
+\end{enumerate}
+
+\subsection*{2022级新增题（与2024级本章题目不重合）}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=1.4em]
+
+\item \textbf{2022级 第10章 题9（简答题）}
+
+ADC0809与IBMPC/XT接口电路如图所示。把8个模拟输入量巡回采集一遍，并存入ADCBUF数据缓冲区，试编写程序实现。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{2022-10.png}
+\end{figure}
+
+\textbf{考试化代码填空版：}
+
+请在下列程序空缺处填入合适的指令、数值或标号（设通道0端口地址为880H，EOC状态端口为89FH，状态字D0位为EOC）。
+
+\begin{tcolorbox}
+{\ttfamily
+DATA SEGMENT\\
+ADCBUF DB 8 DUP(?)\\
+DATA ENDS\\[0.3em]
+CODE SEGMENT\\
+ASSUME CS:CODE, DS:DATA\\
+START: MOV AX, DATA\\
+\hspace*{2em}MOV DS, AX\\
+\hspace*{2em}LEA SI, ADCBUF\\
+\hspace*{2em}MOV CX, \qblank[2cm]{1}\hspace{0.5em}; 采集通道数\\
+\hspace*{2em}MOV BX, 880H\hspace{0.5em}; 通道0端口地址\\
+L0:~~~~MOV DX, BX\\
+\hspace*{2em}\qblank[3.5cm]{2}\hspace{0.5em}; 启动当前通道A/D转换\\
+\hspace*{2em}MOV DX, 89FH\hspace{0.5em}; EOC状态端口\\
+W0:~~~~IN~~AL, DX\\
+\hspace*{2em}TEST AL, 01H\\
+\hspace*{2em}\qblank[3cm]{3}\hspace{0.5em}; EOC尚未变低则继续等待\\
+W1:~~~~IN~~AL, DX\\
+\hspace*{2em}TEST AL, 01H\\
+\hspace*{2em}\qblank[3cm]{4}\hspace{0.5em}; EOC尚未变高则继续等待\\
+\hspace*{2em}MOV DX, BX\\
+\hspace*{2em}\qblank[3.5cm]{5}\hspace{0.5em}; 读入转换结果\\
+\hspace*{2em}MOV [SI], AL\\
+\hspace*{2em}INC SI\\
+\hspace*{2em}\qblank[3cm]{6}\hspace{0.5em}; 指向下一通道\\
+\hspace*{2em}\qblank[3cm]{7}\hspace{0.5em}; 8个通道未采集完则继续\\
+\hspace*{2em}MOV AH, 4CH\\
+\hspace*{2em}INT 21H\\
+CODE ENDS\\
+END START
+}
+\end{tcolorbox}
+
+\item \textbf{2022级 第10章 题10（简答题）}
+
+使用DAC0832进行数模转换时，有哪两种缓冲工作方法？简述之。
+
+\answerarea[7]
+
+\end{enumerate}
+
+%==================== 第11章 ====================
+\section*{第11章 总线技术}
+\addcontentsline{toc}{section}{第11章 总线技术}
+
+\subsection*{2024级基础题}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=1.4em]
+
+\item \textbf{2024级 第11章 题1（单选题）}
+
+当前的主流微机中通常采用不含（~~）的三种总线标准
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. EISA & B. PC & C. ISA & D. PCI
+\end{tabular}
+
+\item \textbf{2024级 第11章 题2（单选题）}
+
+早期的ISA总线有（~）个基本引脚，可传送数据线（~）条、地址线（~）条、控制线（~）条。在16位CPU出现后，ISA总线扩展的36条信号线中，数据/地址线8条，最高地址线7条，控制信号线19条，电源和地线2条。
+
+\begin{tabular}{@{}p{0.24\textwidth}p{0.24\textwidth}p{0.24\textwidth}p{0.24\textwidth}@{}}
+A. 62、20、8、22 & B. 22、8、20、62 & C. 62、8、20、22 & D. 8、62、22、20
+\end{tabular}
+
+\item \textbf{2024级 第11章 题3（单选题）}
+
+USB 总线的特点是（~~）。
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 串行总线
+\item 需要插在主板上196脚插槽中
+\item 双绞线通信
+\item 不支持热插拔
+\end{enumerate}
+
+\item \textbf{2024级 第11章 题4（单选题）}
+
+下列部件中，直接通过芯片级总线与CPU相连的是（~~）。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 显示器 & B. 内存 & C. 键盘 & D. U盘
+\end{tabular}
+
+\item \textbf{2024级 第11章 题5（单选题）}
+
+EISA总线是一种支持多处理器的高性能的（~~）位标准总线。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+A. 16 & B. 128 & C. 32 & D. 64
+\end{tabular}
+
+\item \textbf{2024级 第11章 题6（单选题）}
+
+下列各项中，（~~）不是同步总线协议的特点。
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 总线周期长度可变
+\item 各部件间的存取时间比较接近
+\item 总线长度较短
+\item 不需要应答信号
+\end{enumerate}
+
+\item \textbf{2024级 第11章 题7（单选题）}
+
+微机系统之间或者微机系统与其他系统（仪器、仪表等）之间采用的总线标准有（~~）。
+
+\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.26\textwidth}@{}}
+A. PCI & B. ISA总线 & C. 片总线 & D. RSC—232C
+\end{tabular}
+
+\item \textbf{2024级 第11章 题8（单选题）}
+
+CAN通信总线多用于连接（~~）。
+
+\begin{enumerate}[label=\Alph*. , leftmargin=2em, itemsep=0.4em]
+\item 靠近的两台PC
+\item 工业现场设备
+\item 软盘驱动器与主板
+\item CPU与内存
+\end{enumerate}
+
+\item \textbf{2024级 第11章 题9（填空题）}
+
+PCI属于高性能 \qblank[2.2cm]{1} 总线，其独立于微处理器的设计，可以保证其适应微处理器的不断升级换代，并可以和ISA等局部总线 \qblank[2.2cm]{2}。
+
+\item \textbf{2024级 第11章 题10（填空题）}
+
+AGP（Accelerated Graphics Port），即 \qblank[3cm]{1}，是一种为了提高视频带宽而设计的 \qblank[3cm]{2}。
+
+\item \textbf{2024级 第11章 题11（填空题）}
+
+\qblank[2.2cm]{1} 总线在集成电路芯片内部，用来连接各功能单元的信息通路。 \qblank[2.2cm]{2} 总线主要用于各芯片之间的相互连接，是微型计算机系统的核心部件。 \qblank[2.2cm]{3} 总线用于微机系统之间，是微机系统与其他微机设备之间的通信通道。
+
+\item \textbf{2024级 第11章 题12（简答题）}
+
+什么是AGP总线？试说明AGP总线的主要作用？
+
+\answerarea[6]
+
+\item \textbf{2024级 第11章 题13（简答题）}
+
+阐述总线、内总线、外总线的概念。
+
+\answerarea[7]
+
+\item \textbf{2024级 第11章 题14（简答题）}
+
+试说明PCI总线的主要特点？
+
+\answerarea[6]
+
+\end{enumerate}
+
+\subsection*{2023级新增题（与2024级本章题目不重合）}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=1.4em]
+
+\item \textbf{2022/2023级 第11章 2022题8 / 2023题2（填空题）}
+
+1994年由COMPAQ等7大公司联合开发的计算机串行接口标准，即万能插口是 \qblank[2.5cm]{1}。
+
+\end{enumerate}
+
+\end{document}
